@@ -1,0 +1,13 @@
+<header class="bento-navbar">
+  <a routerLink="/" class="brand">PetFinder</a>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Início</a>
+    <a routerLink="/encontrar" routerLinkActive="active">Encontrar</a>
+    <a routerLink="/cadastrar" routerLinkActive="active">Cadastrar</a>
+    <a routerLink="/login" routerLinkActive="active" class="btn-login">Login</a>
+  </nav>
+</header>
+
+<main class="page-wrapper">
+  <router-outlet />
+</main>

@@ -1,0 +1,15 @@
+<div class="pagina-encontrar">
+  <header class="cabecalho"><a class="logo" routerLink="/"><span class="logo-icon">🐾</span> pet<span>finder</span></a><nav><a routerLink="/">Início</a><a class="ativo" routerLink="/encontrar">Encontrar um pet</a><a routerLink="/cadastrar">Divulgar animal</a></nav><a class="header-cta" routerLink="/cadastrar">+ Cadastrar animal</a></header>
+  <main class="conteudo-pagina">
+    <section class="titulo-pagina"><span class="eyebrow">REENCONTROS COMEÇAM AQUI</span><h1>Vamos encontrar<br><em>um melhor amigo?</em></h1><p>Pesquise os animais divulgados e ajude cada um deles a voltar para casa.</p></section>
+    <section class="painel-busca"><div class="busca-label"><strong>Encontre um animal</strong><span>Use os filtros para refinar sua busca</span></div><div class="filtros"><label class="campo-busca"><span>⌕</span><input type="search" placeholder="Nome, espécie ou cidade..." [(ngModel)]="termoBusca"></label><select aria-label="Filtrar por espécie" [(ngModel)]="filtroEspecie"><option value="">Todas as espécies</option><option value="Cachorro">Cachorro</option><option value="Gato">Gato</option><option value="Outro">Outro</option></select><select aria-label="Filtrar por situação" [(ngModel)]="filtroStatus"><option value="">Todas as situações</option><option value="perdido">Animal perdido</option><option value="encontrado">Animal encontrado</option></select></div></section>
+    <div class="resultado-top"><strong>Animais divulgados</strong><a routerLink="/cadastrar">+ Divulgar um animal</a></div>
+    <div class="estado" *ngIf="carregando"><span class="loader"></span><p>Buscando os animais...</p></div>
+    <div class="estado erro" *ngIf="erro"><span>🐾</span><strong>Não foi possível carregar os anúncios</strong><p>{{ erro }} Confira se a API está funcionando e tente novamente.</p></div>
+    <div class="grade-animais" *ngIf="!carregando && !erro">
+      <a class="card-animal" *ngFor="let animal of animaisFiltrados" [routerLink]="['/detalhes', animal.id]"><div class="foto-animal"><img [src]="animal.imagem || 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=80'" [alt]="animal.nome"/><span class="status" [class.status-perdido]="animal.status?.toLowerCase()==='perdido'">{{ animal.status === 'perdido' ? '● Perdido' : '● Encontrado' }}</span></div><div class="informacoes-animal"><h2>{{ animal.nome }}</h2><p class="tipo">{{ animal.especie }} <span>•</span> {{ animal.sexo }}</p><p class="local">⌖ {{ animal.cidade }} - {{ animal.estado }}</p><p class="descricao">{{ animal.descricao }}</p><span class="ver-detalhes">Ver informações <b>→</b></span></div></a>
+      <div class="vazio" *ngIf="animaisFiltrados.length === 0"><span>🐕</span><h3>Nenhum animal por aqui</h3><p>Tente mudar os filtros ou cadastre um novo anúncio.</p><a routerLink="/cadastrar" class="btn btn-primary">Cadastrar animal →</a></div>
+    </div>
+  </main>
+  <footer class="footer"><a class="logo" routerLink="/"><span class="logo-icon">🐾</span> pet<span>finder</span></a><p>Feito com carinho por quem acredita em reencontros. ♡</p><span>© 2026 PetFinder</span></footer>
+</div>
